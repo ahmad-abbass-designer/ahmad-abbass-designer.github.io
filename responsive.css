@@ -115,3 +115,52 @@ img, video, iframe, svg { max-width: 100%; }
   .ticker div { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Continuous decorative motion around the hero portrait */
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes float-note-top {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-7deg); }
+  50% { transform: translate3d(0, -13px, 0) rotate(-3deg); }
+}
+@keyframes float-note-bottom {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(5deg); }
+  50% { transform: translate3d(0, 12px, 0) rotate(1deg); }
+}
+@keyframes stamp-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(12deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(17deg); }
+}
+.orbit-one {
+  animation: orbit-spin 24s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+.orbit-two {
+  animation: orbit-spin-reverse 34s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+.note-top {
+  animation: float-note-top 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+.note-bottom {
+  animation: float-note-bottom 5s ease-in-out infinite;
+  will-change: transform;
+}
+.hero-stamp {
+  animation: stamp-drift 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-one, .orbit-two, .note-top, .note-bottom, .hero-stamp {
+    animation: none !important;
+  }
+}
